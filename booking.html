@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Book a Court | SmartCourt 24</title>
+<title>預約球場｜SmartCourt 24</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -30,13 +30,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
         <span style="font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:22px;font-weight:700;letter-spacing:.01em">SmartCourt 24</span>
       </a>
       <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px">
-        <a href="index.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">Home</a>
-        <a href="features.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">Smart Venues</a>
-        <a href="plans.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">Plans</a>
-        <a href="venues.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">Venue Partners</a>
-        <a href="about.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">About Us</a>
-        <a href="booking.html" style="background:#5CCBE6;color:#0A2540;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;margin-left:10px">Book a Court</a>
-      <a href="zh/booking.html" lang="zh-Hant" style="margin-left:10px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border:2px solid #5A7FA8;border-radius:10px">中文</a></nav>
+        <a href="index.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">首頁</a>
+        <a href="features.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">智慧場館</a>
+        <a href="plans.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">方案</a>
+        <a href="venues.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">場館合作</a>
+        <a href="about.html" style="color:#C9D9EA;text-decoration:none;font-size:15px;padding:12px 10px;border-bottom:2px solid transparent;">關於我們</a>
+        <a href="booking.html" style="background:#5CCBE6;color:#0A2540;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;margin-left:10px">預約球場</a>
+      <a href="../booking.html" lang="en" style="margin-left:10px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border:2px solid #5A7FA8;border-radius:10px">EN</a></nav>
     </header>
   </div>
 </div>
@@ -46,9 +46,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <div style="background:#fff;border-bottom:1px solid #D5E2EE">
   <div style="max-width:1100px;margin:0 auto;padding:36px 24px 28px;display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;flex-direction:column;gap:8px">
-      <h1 style="margin:0;font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:clamp(30px,4vw,40px);line-height:1.25;font-weight:700;text-wrap:balance">Book a Court</h1>
-      <p style="margin:0;font-size:17px;line-height:1.7;color:#4A5F75">Choose a sport, city and date, then pick a venue and time slots. You can select several slots at once.</p>
-      <p style="margin:0;font-size:14px;line-height:1.7;color:#6A7E93">Venue names, addresses and opening hours come from the Ministry of Sports iPlay public data (names and addresses translated from the official Chinese listings). These venues are not partners of SmartCourt 24 yet. Time slots and prices are demo values based on the team's estimate: peak (12:00–22:00) NT$500 per court per hour, off-peak NT$300.</p>
+      <h1 style="margin:0;font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:clamp(30px,4vw,40px);line-height:1.25;font-weight:700;text-wrap:balance">預約球場</h1>
+      <p style="margin:0;font-size:17px;line-height:1.7;color:#4A5F75">先選球類、縣市與日期，再挑場館與時段。時段可以一次選多個。</p>
+      <p style="margin:0;font-size:14px;line-height:1.7;color:#6A7E93">場館名稱、地址與營業時間取自運動部 iPlay 公開資料。這些場館尚未與 SmartCourt 24 合作，時段與價格為示範，場租採團隊試算假設：尖峰（12:00–22:00）每場每小時 NT$500，離峰 NT$300。</p>
     </div>
     <sc-if value="{{showStepper}}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-wrap:wrap;gap:10px 28px">
@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <sc-if value="{{isSearch}}" hint-placeholder-val="{{ true }}">
   <div style="background:#fff;border:1px solid #D5E2EE;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:32px">
     <div style="display:flex;flex-direction:column;gap:12px">
-      <h2 style="margin:0;font-size:20px;font-weight:700">Which sport?</h2>
+      <h2 style="margin:0;font-size:20px;font-weight:700">想打什麼球？</h2>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <sc-for list="{{sportChips}}" as="c" hint-placeholder-count="7">
           <button onClick="{{c.pick}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{c.extra}}">{{c.name}}</button>
@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
-      <h2 style="margin:0;font-size:20px;font-weight:700">Which city or county?</h2>
+      <h2 style="margin:0;font-size:20px;font-weight:700">在哪個縣市？</h2>
       <sc-for list="{{cityGroups}}" as="g" hint-placeholder-count="4">
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <span style="flex:0 0 96px;font-size:14px;font-weight:600;color:#6A7E93">{{g.label}}</span>
@@ -89,15 +89,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:32px 48px">
       <div style="flex:0 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px">
-        <h2 style="margin:0;font-size:20px;font-weight:700">Which day?</h2>
+        <h2 style="margin:0;font-size:20px;font-weight:700">哪一天？</h2>
         <div style="border:1px solid #CBD9E6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:380px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <button onClick="{{prevMonth}}" aria-label="Previous month" style="width:44px;height:44px;border:1px solid #CBD9E6;background:#fff;border-radius:10px;font-size:18px;color:#0B1F33;{{prevX}}">‹</button>
+            <button onClick="{{prevMonth}}" aria-label="上個月" style="width:44px;height:44px;border:1px solid #CBD9E6;background:#fff;border-radius:10px;font-size:18px;color:#0B1F33;{{prevX}}">‹</button>
             <span style="font-weight:700;font-size:17px">{{monthTitle}}</span>
-            <button onClick="{{nextMonth}}" aria-label="Next month" style="width:44px;height:44px;border:1px solid #CBD9E6;background:#fff;border-radius:10px;font-size:18px;color:#0B1F33;{{nextX}}">›</button>
+            <button onClick="{{nextMonth}}" aria-label="下個月" style="width:44px;height:44px;border:1px solid #CBD9E6;background:#fff;border-radius:10px;font-size:18px;color:#0B1F33;{{nextX}}">›</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;color:#6A7E93">
-            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
             <sc-for list="{{calCells}}" as="c" hint-placeholder-count="35">
@@ -105,19 +105,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
             </sc-for>
           </div>
         </div>
-        <span style="font-size:15px;color:#4A5F75">Selected: {{dateLabel}}</span>
+        <span style="font-size:15px;color:#4A5F75">已選：{{dateLabel}}</span>
       </div>
       <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-        <h2 style="margin:0;font-size:20px;font-weight:700">Time</h2>
+        <h2 style="margin:0;font-size:20px;font-weight:700">時段</h2>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <button onClick="{{setAllDay}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{allDayX}}">All day</button>
-          <button onClick="{{setNight}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{nightX}}">Late night only (after 22:00)</button>
+          <button onClick="{{setAllDay}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{allDayX}}">全時段</button>
+          <button onClick="{{setNight}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{nightX}}">只看深夜場（22:00 後）</button>
         </div>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-      <button onClick="{{doSearch}}" style="background:#1F5FD6;color:#fff;border:0;border-radius:10px;min-height:52px;padding:0 32px;font-weight:600;font-size:17px">Search venues</button>
-      <span style="font-size:15px;color:#4A5F75">Choose "Any sport" to see every venue in the city first, then pick a sport inside the venue.</span>
+      <button onClick="{{doSearch}}" style="background:#1F5FD6;color:#fff;border:0;border-radius:10px;min-height:52px;padding:0 32px;font-weight:600;font-size:17px">搜尋場館</button>
+      <span style="font-size:15px;color:#4A5F75">選「不限球類」可以先看縣市內所有場館，進場館後再選球類。</span>
     </div>
   </div>
 </sc-if>
@@ -126,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <sc-if value="{{isVenues}}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
     <h2 style="margin:0;font-size:24px;font-weight:700">{{venuesTitle}}</h2>
-    <button onClick="{{backSearch}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:15px">Edit search</button>
+    <button onClick="{{backSearch}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:15px">修改搜尋條件</button>
   </div>
   <sc-if value="{{hasVenues}}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;flex-direction:column;gap:14px">
@@ -135,18 +135,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
           <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px">
             <h3 style="margin:0;font-size:20px;font-weight:700">{{v.name}}</h3>
             <span style="font-size:15px;color:#2B4157">{{v.address}}</span>
-            <span style="font-size:15px;color:#4A5F75">Available: {{v.sportText}}</span>
-            <span style="font-size:14px;color:#6A7E93">Current opening hours: {{v.hours}}  <a href="{{v.url}}">Source</a></span>
+            <span style="font-size:15px;color:#4A5F75">可預約：{{v.sportText}}</span>
+            <span style="font-size:14px;color:#6A7E93">目前營業時間：{{v.hours}}　<a href="{{v.url}}">資料來源</a></span>
           </div>
-          <button onClick="{{v.pick}}" style="background:#1F5FD6;color:#fff;border:0;border-radius:10px;min-height:48px;padding:0 26px;font-weight:600;font-size:16px">Select this venue</button>
+          <button onClick="{{v.pick}}" style="background:#1F5FD6;color:#fff;border:0;border-radius:10px;min-height:48px;padding:0 26px;font-weight:600;font-size:16px">選擇這間場館</button>
         </div>
       </sc-for>
     </div>
   </sc-if>
   <sc-if value="{{noVenues}}" hint-placeholder-val="{{ false }}">
     <div style="background:#fff;border:1px solid #D5E2EE;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:12px">
-      <h3 style="margin:0;font-size:20px;font-weight:700">No matching venues in this city</h3>
-      <p style="margin:0;font-size:16px;line-height:1.7;color:#4A5F75">Try another sport, choose "Any sport", or pick a different city.</p>
+      <h3 style="margin:0;font-size:20px;font-weight:700">這個縣市沒有符合的場館資料</h3>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:#4A5F75">試試換一個球類，改選「不限球類」，或選其他縣市。</p>
     </div>
   </sc-if>
 </sc-if>
@@ -156,14 +156,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
     <div style="display:flex;flex-direction:column;gap:4px">
       <h2 style="margin:0;font-size:24px;font-weight:700">{{vName}}</h2>
-      <span style="font-size:15px;color:#4A5F75">{{vAddress}}  ·  {{dateLabel}}</span>
+      <span style="font-size:15px;color:#4A5F75">{{vAddress}}　{{dateLabel}}</span>
     </div>
-    <button onClick="{{backVenues}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:15px">Change venue</button>
+    <button onClick="{{backVenues}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:15px">換一間場館</button>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
     <div style="flex:1 1 560px;min-width:0;background:#fff;border:1px solid #D5E2EE;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:28px">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <h3 style="margin:0;font-size:18px;font-weight:700">Sport</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:700">球類</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <sc-for list="{{venueSportChips}}" as="c" hint-placeholder-count="3">
             <button onClick="{{c.pick}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{c.extra}}">{{c.name}}</button>
@@ -171,25 +171,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:4px;background:#EEF4F9;border-radius:12px;padding:4px;align-self:flex-start">
-        <button onClick="{{setFull}}" style="border:0;border-radius:9px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{tabFullX}}">Whole court</button>
-        <button onClick="{{setMatch}}" style="border:0;border-radius:9px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{tabMatchX}}">AI matching</button>
+        <button onClick="{{setFull}}" style="border:0;border-radius:9px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{tabFullX}}">整場租借</button>
+        <button onClick="{{setMatch}}" style="border:0;border-radius:9px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{tabMatchX}}">AI 智慧媒合</button>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:14px;background:#F2F7FB;border-radius:12px;padding:20px 22px">
-        <h3 style="margin:0;font-size:18px;font-weight:700">Membership and offers</h3>
-        <p style="margin:0;font-size:16px;line-height:1.7;color:#0B1F33"><strong>Membership: Basic</strong> (demo default, this site has no login)</p>
+        <h3 style="margin:0;font-size:18px;font-weight:700">會員身分與優惠</h3>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#0B1F33"><strong>會員身分：一般會員</strong>（示範預設，本站不做登入）</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <button onClick="{{toggleFirst}}" aria-pressed="{{firstPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{firstX}}">First use: first hour service fee free</button>
-          <button onClick="{{toggleIg}}" aria-pressed="{{igPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{igX}}">Instagram check-in: one more free hour (once only)</button>
+          <button onClick="{{toggleFirst}}" aria-pressed="{{firstPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{firstX}}">首次使用：前 1 小時服務費免費</button>
+          <button onClick="{{toggleIg}}" aria-pressed="{{igPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{igX}}">Instagram 打卡：再免費 1 小時（限一次）</button>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">The smart venue service fee is NT$10 per hour regardless of headcount. Basic members get 5 hours of fee credit per month. There is no separate AI matching fee.</p>
+        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">智慧場館服務費每小時 NT$10，與人數無關。一般會員每月可折抵 5 小時服務費。AI 媒合費不另收。</p>
       </div>
 
       <sc-if value="{{isFull}}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:20px">
           <div style="display:flex;flex-direction:column;gap:6px">
-            <h3 style="margin:0;font-size:18px;font-weight:700">Choose time slots (multiple allowed)</h3>
-            <p style="margin:0;font-size:14px;line-height:1.7;color:#6A7E93">This venue's current opening hours: {{vHours}}. The other slots demonstrate 24-hour operation after adopting SmartCourt 24.</p>
+            <h3 style="margin:0;font-size:18px;font-weight:700">選擇時段（可複選）</h3>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#6A7E93">這間場館目前營業時間：{{vHours}}。其餘時段是導入 SmartCourt 24 後的 24 小時營運示範。</p>
           </div>
           <sc-for list="{{slotGroups}}" as="g" hint-placeholder-count="4">
             <div style="display:flex;flex-direction:column;gap:10px">
@@ -198,14 +198,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
                 <sc-for list="{{g.slots}}" as="s" hint-placeholder-count="6">
                   <button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="flex:1 1 150px;min-height:68px;border:2px solid #CBD9E6;background:#fff;border-radius:12px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;color:#0B1F33;{{s.extra}}">
                     <span style="font-size:16px;font-weight:600;font-variant-numeric:tabular-nums">{{s.label}}</span>
-                    <span style="font-size:13px;color:#4A5F75">{{s.tag}} · {{s.price}} {{s.mark}}</span>
+                    <span style="font-size:13px;color:#4A5F75">{{s.tag}}　{{s.price}}　{{s.mark}}</span>
                   </button>
                 </sc-for>
               </div>
             </div>
           </sc-for>
           <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #E1EAF2;padding-top:20px">
-            <h3 style="margin:0;font-size:18px;font-weight:700">How will you play?</h3>
+            <h3 style="margin:0;font-size:18px;font-weight:700">租場後要怎麼玩？</h3>
             <div style="display:flex;flex-wrap:wrap;gap:10px">
               <sc-for list="{{hostChips}}" as="c" hint-placeholder-count="3">
                 <button onClick="{{c.pick}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{c.extra}}">{{c.name}}</button>
@@ -219,50 +219,50 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
       <sc-if value="{{isMatch}}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:20px">
           <div style="display:flex;flex-direction:column;gap:12px">
-            <h3 style="margin:0;font-size:18px;font-weight:700">Your level</h3>
+            <h3 style="margin:0;font-size:18px;font-weight:700">你的程度</h3>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button onClick="{{lvBeg}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvBegX}}">Beginner</button>
-              <button onClick="{{lvMid}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvMidX}}">Intermediate</button>
-              <button onClick="{{lvAdv}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvAdvX}}">Advanced</button>
+              <button onClick="{{lvBeg}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvBegX}}">初階</button>
+              <button onClick="{{lvMid}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvMidX}}">中階</button>
+              <button onClick="{{lvAdv}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 22px;font-weight:600;font-size:16px;{{lvAdvX}}">進階</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
-            <h3 style="margin:0;font-size:18px;font-weight:700">Open matches you can join (demo)</h3>
+            <h3 style="margin:0;font-size:18px;font-weight:700">開放加入的球局（示範）</h3>
             <sc-for list="{{gameList}}" as="g" hint-placeholder-count="4">
               <div style="border:1px solid #CBD9E6;background:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;{{g.cardX}}">
                 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px">
                   <span style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">{{g.time}}</span>
-                  <span style="font-size:14px;color:#4A5F75">{{g.court}} · {{g.levelLabel}} · {{g.seats}}</span>
+                  <span style="font-size:14px;color:#4A5F75">{{g.court}}　{{g.levelLabel}}　{{g.seats}}</span>
                   <sc-if value="{{g.recommended}}" hint-placeholder-val="{{ false }}">
-                    <span style="align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 8px">AI pick: similar level</span>
+                    <span style="align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 8px">AI 推薦：程度相近</span>
                   </sc-if>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#4A5F75">
                   <span style="font-size:18px;font-weight:600;color:#0B1F33">{{g.price}}</span>
-                  <span>Court share + NT$10 service fee (before offers)</span>
+                  <span>場租分攤 ＋ 服務費 NT$10（未計優惠）</span>
                 </div>
                 <button onClick="{{g.pick}}" style="border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{g.btnX}}">{{g.btnLabel}}</button>
               </div>
             </sc-for>
-            <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">Your level starts from your self-assessment and keeps being adjusted by other players' feedback.</p>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">程度分級以你的自評為起點，再依球友給的建議持續校正。</p>
           </div>
         </div>
       </sc-if>
     </div>
 
     <div style="flex:1 1 320px;min-width:0;background:#0A2540;color:#E8F1FA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
-      <h3 style="margin:0;font-size:20px;font-weight:700;color:#fff">Booking summary</h3>
+      <h3 style="margin:0;font-size:20px;font-weight:700;color:#fff">預約摘要</h3>
       <div style="display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Venue</span><span style="text-align:right">{{vName}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Sport and court</span><span style="text-align:right">{{courtLabel}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Date</span><span>{{dateLabel}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Time</span><span style="text-align:right">{{sumTime}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">場館</span><span style="text-align:right">{{vName}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">球類與場地</span><span style="text-align:right">{{courtLabel}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">日期</span><span>{{dateLabel}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">時段</span><span style="text-align:right">{{sumTime}}</span></div>
         <sc-for list="{{sumRows}}" as="r" hint-placeholder-count="4">
           <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px;{{r.x}}"><span style="color:#A9BFD6">{{r.label}}</span><span style="text-align:right;{{r.vx}}">{{r.value}}</span></div>
         </sc-for>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">AC starts</span><span style="text-align:right">{{sumAc}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">空調啟動</span><span style="text-align:right">{{sumAc}}</span></div>
       </div>
-      <p style="margin:0;font-size:14px;line-height:1.6;color:#8FA8C2">Smart venue service fee: NT$10 per hour, regardless of headcount.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#8FA8C2">智慧場館服務費每小時 NT$10，與人數無關。</p>
       <button onClick="{{toCheckout}}" style="border:0;border-radius:10px;min-height:48px;font-weight:600;font-size:16px;padding:0 20px;{{toCheckoutX}}">{{toCheckoutLabel}}</button>
     </div>
   </div>
@@ -272,9 +272,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
     <div style="flex:1 1 560px;min-width:0;background:#fff;border:1px solid #D5E2EE;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:28px">
-      <h2 style="margin:0;font-size:24px;font-weight:700">Confirm and pay</h2>
+      <h2 style="margin:0;font-size:24px;font-weight:700">確認並付款</h2>
       <div style="display:flex;flex-direction:column;gap:12px">
-        <h3 style="margin:0;font-size:18px;font-weight:700">Payment method</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:700">付款方式</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <sc-for list="{{payChips}}" as="c" hint-placeholder-count="3">
             <button onClick="{{c.pick}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 20px;font-weight:600;font-size:16px;{{c.extra}}">{{c.name}}</button>
@@ -282,31 +282,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;background:#F2F7FB;border-radius:12px;padding:20px 22px;font-size:15px;line-height:1.7;color:#2B4157">
-        <strong>Please confirm before paying</strong>
-        <span>There is a 20-minute buffer after your slot ends. If no exit is detected after the buffer, the system charges the next hour of court fee to your account.</span>
-        <span>Cancellation and refund policy: [cancellation and refund policy]</span>
-        <span>Entry records and payment data are used as described in the privacy notice. Face recognition is not used at launch.</span>
+        <strong>付款前請先確認</strong>
+        <span>預約時段結束後有 20 分鐘緩衝。超過緩衝期仍未偵測到出場，系統會在你的帳號加扣下一小時場地費。</span>
+        <span>取消與退費規則：[取消與退費規則]</span>
+        <span>進出紀錄與付款資料依個資告知說明使用，初期不使用人臉辨識。</span>
       </div>
       <div style="display:flex;align-items:center;gap:12px">
         <input id="agree" type="checkbox" onChange="{{toggleAgree}}" style="width:22px;height:22px;accent-color:#1F5FD6;cursor:pointer">
-        <label for="agree" style="font-size:16px;cursor:pointer">I have read and agree to the rules and privacy notice above</label>
+        <label for="agree" style="font-size:16px;cursor:pointer">我已閱讀並同意上述使用規則與個資告知</label>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <button onClick="{{backSlots}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:48px;padding:0 24px;font-weight:600;font-size:16px">Back to edit</button>
-        <button onClick="{{doPay}}" style="border:0;border-radius:10px;min-height:48px;padding:0 28px;font-weight:600;font-size:16px;{{payBtnX}}">Confirm payment (demo)</button>
+        <button onClick="{{backSlots}}" style="background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;border-radius:10px;min-height:48px;padding:0 24px;font-weight:600;font-size:16px">返回修改</button>
+        <button onClick="{{doPay}}" style="border:0;border-radius:10px;min-height:48px;padding:0 28px;font-weight:600;font-size:16px;{{payBtnX}}">確認付款（示範）</button>
       </div>
     </div>
     <div style="flex:1 1 320px;min-width:0;background:#0A2540;color:#E8F1FA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
-      <h3 style="margin:0;font-size:20px;font-weight:700;color:#fff">Order details</h3>
+      <h3 style="margin:0;font-size:20px;font-weight:700;color:#fff">訂單內容</h3>
       <div style="display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Venue</span><span style="text-align:right">{{vName}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Sport and court</span><span style="text-align:right">{{courtLabel}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Date</span><span>{{dateLabel}}</span></div>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Time</span><span style="text-align:right">{{sumTime}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">場館</span><span style="text-align:right">{{vName}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">球類與場地</span><span style="text-align:right">{{courtLabel}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">日期</span><span>{{dateLabel}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">時段</span><span style="text-align:right">{{sumTime}}</span></div>
         <sc-for list="{{sumRows}}" as="r" hint-placeholder-count="4">
           <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px;{{r.x}}"><span style="color:#A9BFD6">{{r.label}}</span><span style="text-align:right;{{r.vx}}">{{r.value}}</span></div>
         </sc-for>
-        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">Payment method</span><span>{{payName}}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #254768;font-size:15px"><span style="color:#A9BFD6">付款方式</span><span>{{payName}}</span></div>
       </div>
     </div>
   </div>
@@ -316,7 +316,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
   <div style="background:#fff;border:1px solid #D5E2EE;border-radius:16px;padding:36px;display:flex;flex-wrap:wrap;gap:36px;align-items:center">
     <div style="background:#fff;border:1px solid #D5E2EE;border-radius:12px;padding:14px;line-height:0">
-      <svg viewBox="0 0 21 21" width="168" height="168" role="img" aria-label="Sample QR code pattern">
+      <svg viewBox="0 0 21 21" width="168" height="168" role="img" aria-label="示意用的 QR Code 圖樣">
         <rect x="0" y="0" width="7" height="7" fill="#0B1F33"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#0B1F33"/>
         <rect x="14" y="0" width="7" height="7" fill="#0B1F33"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3" fill="#0B1F33"/>
         <rect x="0" y="14" width="7" height="7" fill="#0B1F33"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3" fill="#0B1F33"/>
@@ -329,34 +329,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
       </svg>
     </div>
     <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
-      <span style="align-self:flex-start;font-size:13px;font-weight:600;color:#0B5F52;background:#DDF3EF;border-radius:6px;padding:3px 10px">Booking complete (demo)</span>
-      <h2 style="margin:0;font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:clamp(26px,3.2vw,34px);line-height:1.3;font-weight:700;text-wrap:balance">{{vName}} · {{courtLabel}}</h2>
-      <p style="margin:0;font-size:17px;line-height:1.7;color:#4A5F75">{{dateLabel}}  ·  {{sumTime}}  ·  Total {{sumPrice}}</p>
+      <span style="align-self:flex-start;font-size:13px;font-weight:600;color:#0B5F52;background:#DDF3EF;border-radius:6px;padding:3px 10px">預約完成（示範）</span>
+      <h2 style="margin:0;font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:clamp(26px,3.2vw,34px);line-height:1.3;font-weight:700;text-wrap:balance">{{vName}}　{{courtLabel}}</h2>
+      <p style="margin:0;font-size:17px;line-height:1.7;color:#4A5F75">{{dateLabel}}　{{sumTime}}　合計 {{sumPrice}}</p>
       <div style="display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7;color:#2B4157">
-        <span>The air conditioning starts automatically at {{sumAc}}.</span>
-        <span>After your first scan in, your account is marked "inside" and the lights turn on the moment you scan.</span>
-        <span>You can enter and leave several times during your slot, always in then out. The same screenshot cannot let a second person in.</span>
-        <span>Air conditioning turns off when your slot ends. If someone books the next slot, it keeps running.</span>
-        <span>There is a 20-minute buffer after the slot. Please scan out within it.</span>
+        <span>空調會在 {{sumAc}} 自動啟動。</span>
+        <span>首次掃碼進館後，帳號會標記為「入館中」，燈光在掃碼瞬間亮起。</span>
+        <span>時段內可以多次進出，須先進後出。同一張截圖無法讓第二個人進場。</span>
+        <span>時段結束時空調關閉；如果下一個時段有人接著預約，空調會持續運轉。</span>
+        <span>結束後有 20 分鐘緩衝，請在緩衝期內刷碼離館。</span>
       </div>
       <sc-if value="{{hostOpen}}" hint-placeholder-val="{{ false }}">
         <div style="background:#F2F7FB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.7;color:#2B4157">
-          <strong>This match is open to join</strong>
-          <span>The match is marked as joinable. Solo players are matched by AI according to their level and pay to join your match, sharing the court fee.</span>
+          <strong>這個球局已開放加入</strong>
+          <span>系統已把球局標記為可加入。單人球友會依自己的程度由 AI 配對，付費加入你的球局，分攤場地費。</span>
         </div>
       </sc-if>
       <sc-if value="{{hostInvite}}" hint-placeholder-val="{{ false }}">
         <div style="background:#F2F7FB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.7;color:#2B4157">
-          <strong>Team invite code (demo)</strong>
+          <strong>組隊邀請碼（示範）</strong>
           <span style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#0B1F33;letter-spacing:.06em;user-select:all">{{inviteCode}}</span>
           <span style="user-select:all">{{inviteLink}}</span>
-          <span>Send the invite code or link to your friends. After they tap it, the system guides them to sign in and bind their real name, then they get a personal QR code to enter.</span>
+          <span>把邀請碼或連結傳給球友。對方點擊後，系統會導引登入並完成實名綁定，再取得個人專屬 QR Code 進場。</span>
         </div>
       </sc-if>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-        <a href="index.html" style="background:#1F5FD6;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:10px">Back to home</a>
-        <a href="features.html" style="color:#1F5FD6;text-decoration:none;font-weight:600;font-size:16px;padding:12px 24px;border-radius:10px;border:2px solid #1F5FD6">How entry and power control work</a>
-        <button onClick="{{restart}}" style="background:#fff;color:#0B1F33;border:2px solid #CBD9E6;border-radius:10px;min-height:48px;padding:0 24px;font-weight:600;font-size:16px">Book another</button>
+        <a href="index.html" style="background:#1F5FD6;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:10px">回到首頁</a>
+        <a href="features.html" style="color:#1F5FD6;text-decoration:none;font-weight:600;font-size:16px;padding:12px 24px;border-radius:10px;border:2px solid #1F5FD6">了解進場與控電</a>
+        <button onClick="{{restart}}" style="background:#fff;color:#0B1F33;border:2px solid #CBD9E6;border-radius:10px;min-height:48px;padding:0 24px;font-weight:600;font-size:16px">再預約一場</button>
       </div>
     </div>
   </div>
@@ -368,20 +368,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5CCB
 <div style="width:100%;background:#071A2E;color:#8FA8C2;font-family:'Inter','Noto Sans TC',system-ui,sans-serif">
   <div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px;font-size:14px;line-height:1.7">
     <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px">
-      <span style="color:#fff;font-weight:600;font-size:16px">LinkNode Technology Co., Ltd.</span>
+      <span style="color:#fff;font-weight:600;font-size:16px">LinkNode Technology　領諾科技股份有限公司</span>
       <span>CONNECTING SPACES, EMPOWERING CITIES</span>
-      <span style="margin-top:10px">© 2026 SmartCourt 24. Prices, venues and match information on this site are demo data.</span>
+      <span style="margin-top:10px">© 2026 SmartCourt 24。本網站的價格、場館與球局資訊皆為示範資料。</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px 40px">
       <div style="display:flex;flex-direction:column">
-        <a href="booking.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">Book a Court</a>
-        <a href="features.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">Smart Venues</a>
-        <a href="plans.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">Plans</a>
+        <a href="booking.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">預約球場</a>
+        <a href="features.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">智慧場館</a>
+        <a href="plans.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">方案</a>
       </div>
       <div style="display:flex;flex-direction:column">
-        <a href="venues.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">Venue Partners</a>
-        <a href="about.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">About Us</a>
-        <a href="index.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">Back to home</a>
+        <a href="venues.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">場館合作</a>
+        <a href="about.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">關於我們</a>
+        <a href="index.html" style="color:#C9D9EA;text-decoration:none;padding:6px 0">回到首頁</a>
       </div>
     </div>
   </div>
@@ -479,12 +479,10 @@ class Component extends DCLogic {
     const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     const todayStr = ymd(today);
     const dateStr = st.date || todayStr;
-    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const MONF = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const WD = ['日', '一', '二', '三', '四', '五', '六'];
     const p = dateStr.split('-');
     const sel = new Date(+p[0], +p[1] - 1, +p[2]);
-    const dateLabel = WD[sel.getDay()] + ', ' + MON[sel.getMonth()] + ' ' + sel.getDate();
+    const dateLabel = (sel.getMonth() + 1) + '/' + sel.getDate() + '（週' + WD[sel.getDay()] + '）';
     const viewMonth = new Date(today.getFullYear(), today.getMonth() + calOff, 1);
     const first = viewMonth.getDay();
     const dim = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 0).getDate();
@@ -507,71 +505,71 @@ class Component extends DCLogic {
 
     // ---- data
     const SPORTS = [
-      { id: 'bad', name: 'Badminton', unit: 'Court 3', n: 4, off: 300, peak: 500 },
-      { id: 'bas', name: 'Basketball', unit: 'Court A', n: 10, off: 300, peak: 500 },
-      { id: 'pic', name: 'Pickleball', unit: 'Court 2', n: 4, off: 300, peak: 500 },
-      { id: 'ten', name: 'Tennis', unit: 'Court 1', n: 4, off: 300, peak: 500 },
-      { id: 'vol', name: 'Volleyball', unit: 'Court 1', n: 12, off: 300, peak: 500 },
-      { id: 'tab', name: 'Table tennis', unit: 'Table 4', n: 2, off: 300, peak: 500 }
+      { id: 'bad', name: '羽球', unit: '羽 3 號場', n: 4, off: 300, peak: 500 },
+      { id: 'bas', name: '籃球', unit: '籃球 A 場', n: 10, off: 300, peak: 500 },
+      { id: 'pic', name: '匹克球', unit: '匹克 2 號場', n: 4, off: 300, peak: 500 },
+      { id: 'ten', name: '網球', unit: '網球 1 號場', n: 4, off: 300, peak: 500 },
+      { id: 'vol', name: '排球', unit: '排球 1 號場', n: 12, off: 300, peak: 500 },
+      { id: 'tab', name: '桌球', unit: '桌球 4 號桌', n: 2, off: 300, peak: 500 }
     ];
     const CITY_GROUPS = [
-      { label: 'North', cities: [['tp', 'Taipei'], ['ntp', 'New Taipei'], ['kl', 'Keelung'], ['ty', 'Taoyuan'], ['hc', 'Hsinchu City'], ['hcc', 'Hsinchu County'], ['yl2', 'Yilan']] },
-      { label: 'Central', cities: [['ml', 'Miaoli'], ['tc', 'Taichung'], ['ch', 'Changhua'], ['nt', 'Nantou'], ['yl', 'Yunlin']] },
-      { label: 'South', cities: [['cyc', 'Chiayi City'], ['cy', 'Chiayi County'], ['tn', 'Tainan'], ['ks', 'Kaohsiung'], ['pt', 'Pingtung']] },
-      { label: 'East & islands', cities: [['hl', 'Hualien'], ['tt', 'Taitung'], ['ph', 'Penghu'], ['km', 'Kinmen'], ['lj', 'Lienchiang']] }
+      { label: '北部', cities: [['tp', '臺北市'], ['ntp', '新北市'], ['kl', '基隆市'], ['ty', '桃園市'], ['hc', '新竹市'], ['hcc', '新竹縣'], ['yl2', '宜蘭縣']] },
+      { label: '中部', cities: [['ml', '苗栗縣'], ['tc', '臺中市'], ['ch', '彰化縣'], ['nt', '南投縣'], ['yl', '雲林縣']] },
+      { label: '南部', cities: [['cyc', '嘉義市'], ['cy', '嘉義縣'], ['tn', '臺南市'], ['ks', '高雄市'], ['pt', '屏東縣']] },
+      { label: '東部與離島', cities: [['hl', '花蓮縣'], ['tt', '臺東縣'], ['ph', '澎湖縣'], ['km', '金門縣'], ['lj', '連江縣']] }
     ];
     const CITY_NAME = {};
     CITY_GROUPS.forEach((g) => g.cities.forEach((c) => { CITY_NAME[c[0]] = c[1]; }));
     const IP = 'https://iplay.sports.gov.tw/gyminfo/index/';
     const VENUES = [
-      { id: 'a1', city: 'tp', name: "Taipei Wenshan Sports Center", address: "No. 222, Sec. 3, Xinglong Rd., Wenshan Dist., Taipei City", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '9686' },
-      { id: 'a2', city: 'tp', name: "Taipei Neihu Sports Center", address: "No. 12, Zhouzi St., Neihu Dist., Taipei City", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '14619' },
-      { id: 'b1', city: 'ntp', name: "Tamsui National Sports Center", address: "No. 2, Ln. 381, Sec. 2, Zhongshan N. Rd., Tamsui Dist., New Taipei City", sports: ['bad', 'tab'], hours: "Daily 06:00–22:00", url: IP + '16742' },
-      { id: 'b2', city: 'ntp', name: "Luzhou National Sports Center", address: "No. 235-1, Changle Rd., Luzhou Dist., New Taipei City", sports: ['bad', 'tab'], hours: "Most facilities daily 06:00–22:00", url: IP + '16700' },
-      { id: 'c1', city: 'kl', name: "Keelung National Sports Center", address: "No. 8-1, Shiqiu Rd., Ren’ai Dist., Keelung City", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '25796' },
-      { id: 'c2', city: 'kl', name: "Keelung Citizen Sports Activity Center", address: "No. 205, Zhengxin Rd., Xinyi Dist., Keelung City", sports: ['ten'], hours: "Daily 06:00–20:00", url: IP + '26448' },
-      { id: 'd1', city: 'ty', name: "Zhongli National Sports Center", address: "No. 350, Sanguang Rd., Zhongli Dist., Taoyuan City", sports: ['bad', 'bas', 'tab', 'pic'], hours: "Most facilities 06:00–22:00", url: IP + '24207' },
-      { id: 'd2', city: 'ty', name: "Pingzhen National Sports Center", address: "No. 18, Zhongyong Rd., Pingzhen Dist., Taoyuan City", sports: ['bad', 'bas', 'tab', 'pic'], hours: "Daily 06:00–22:00", url: IP + '25661' },
-      { id: 'e1', city: 'hc', name: "Hsinchu Zhuguang National Sports Center", address: "No. 325, Zhuguang Rd., North Dist., Hsinchu City", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '25422' },
-      { id: 'e2', city: 'hc', name: "Hsinchu Xinke National Sports Center", address: "No. 90, Ln. 89, Sec. 1, Guangfu Rd., East Dist., Hsinchu City", sports: ['bad', 'bas', 'tab', 'vol'], hours: "Most facilities 06:00–22:00", url: IP + '20298' },
-      { id: 'f1', city: 'hcc', name: "Hsinchu County Zhubei National Sports Center", address: "No. 18, Zhuangjing S. Rd., Zhubei City, Hsinchu County", sports: ['bad', 'tab', 'bas', 'ten'], hours: "06:00–22:00", url: IP + '25797' },
-      { id: 'f2', city: 'hcc', name: "Hsinchu County Zhudong Community Sports Hall", address: "No. 51, Zhishan Rd., Zhudong Township, Hsinchu County", sports: ['bas', 'bad', 'pic'], hours: "Daily 06:00–22:00", url: IP + '33227' },
-      { id: 'g1', city: 'yl2', name: "Yilan National Sports Center", address: "No. 66, Gongyuan Rd., Yilan City, Yilan County", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '25675' },
-      { id: 'g2', city: 'yl2', name: "Yilan Sports Park Gymnasium", address: "No. 755, Sec. 1, Zhongshan Rd., Yilan City, Yilan County", sports: ['bas'], hours: "Open at set times, borrowing required", url: 'https://iplay.sports.gov.tw/GymInfo/Index/30282' },
-      { id: 'h1', city: 'ml', name: "Zhunan Township Community Sports Hall", address: "No. 150, Gongbei 2nd Rd., Zhunan Township, Miaoli County", sports: ['bad', 'bas', 'tab'], hours: "Badminton 08:30–12:00, 14:00–19:40, closed Mondays", url: 'https://iplay.sports.gov.tw/GymInfo/Index/33352' },
-      { id: 'h2', city: 'ml', name: "Miaoli Arena Gymnasium", address: "No. 1121, Guohua Rd., Miaoli City, Miaoli County", sports: ['bas'], hours: "Basketball 08:00–17:00", url: IP + '7407' },
-      { id: 'i1', city: 'tc', name: "Taichung Chaoma National Sports Center", address: "No. 199, Chaogui Rd., Xitun Dist., Taichung City", sports: ['tab'], hours: "Most facilities 06:00–22:00", url: IP + '22419' },
-      { id: 'i2', city: 'tc', name: "Taichung Nantun National Sports Center", address: "No. 998, Sec. 1, Liming Rd., Nantun Dist., Taichung City", sports: ['bad', 'tab'], hours: "Daily 06:00–22:00, some facilities at set times", url: IP + '25764' },
-      { id: 'j1', city: 'ch', name: "Changbei National Sports Center", address: "No. 2, Jianguo E. Rd., Changhua City, Changhua County", sports: ['bad', 'bas'], hours: "Varies by facility", url: IP + '20466' },
-      { id: 'j2', city: 'ch', name: "Changnan National Sports Center", address: "No. 235, Sec. 2, Yuanlin Blvd., Yuanlin City, Changhua County", sports: ['bad', 'bas', 'tab'], hours: "Daily 06:00–22:00", url: IP + '27648' },
-      { id: 'k1', city: 'nt', name: "Caotun Township Gymnasium", address: "No. 571-2, Zhongzheng Rd., Caotun Township, Nantou County", sports: ['bad', 'tab'], hours: "Weekdays 13:30–21:30, weekends 08:00–17:30, closed Mondays", url: IP + '11853' },
-      { id: 'k2', city: 'nt', name: "Nantou County Stadium", address: "No. 300, Nangang 1st Rd., Nantou City, Nantou County", sports: ['tab'], hours: "Table tennis daily 13:00–18:00", url: 'https://iplay.sports.gov.tw/gyminfo/IndexPrint/9797' },
-      { id: 'l1', city: 'yl', name: "Yunlin County Gymnasium", address: "No. 600, Sec. 3, Daxue Rd., Douliu City, Yunlin County", sports: ['bad'], hours: "Daily 08:00–21:00", url: 'https://iplay.sports.gov.tw/GymInfo/Index/5387' },
-      { id: 'm1', city: 'cyc', name: "Chiayi City National Sports Center", address: "No. 15, Ln. 327, Mituo Rd., East Dist., Chiayi City", sports: ['bad', 'bas', 'tab'], hours: "Varies by facility (table tennis 06:00–22:00)", url: IP + '30340' },
-      { id: 'm2', city: 'cyc', name: "Chiayi City East District Gymnasium", address: "No. 381, Mituo Rd., Chiayi City", sports: ['bas'], hours: "Open daily, hours not listed", url: IP + '10433' },
-      { id: 'n1', city: 'cy', name: "Shuishang Township Community Sports Hall", address: "No. 80-2, Liulin Vil., Shuishang Township, Chiayi County", sports: ['bad', 'tab', 'pic', 'bas'], hours: "Daily 06:00–22:00", url: 'https://iplay.sports.gov.tw/GymInfo/Index/33404' },
-      { id: 'n2', city: 'cy', name: "Chiayi County Gymnasium", address: "No. 460, Sec. 1, Siwei Rd., Puzi City, Chiayi County", sports: ['bad', 'bas'], hours: "08:00–22:00, closed Mondays and national holidays", url: 'https://iplay.sports.gov.tw/GymInfo/Index/7700' },
-      { id: 'o1', city: 'tn', name: "Yonghua National Sports Center", address: "No. 30, Sec. 2, Zhonghua W. Rd., West Central Dist., Tainan City", sports: ['bad', 'tab'], hours: "Daily 06:00–22:00", url: IP + '24231' },
-      { id: 'o2', city: 'tn', name: "Tainan Xinying Stadium", address: "No. 78, Sec. 2, Changrong Rd., Xinying Dist., Tainan City", sports: ['bad', 'bas', 'vol'], hours: "Basketball and volleyball 08:00–21:00, badminton varies by floor", url: 'https://iplay.sports.gov.tw/gyminfo/indexprint/20250' },
-      { id: 'p1', city: 'ks', name: "Kaohsiung Yancheng Sports Center", address: "No. 46, Xinle St., Yancheng Dist., Kaohsiung City", sports: ['bad'], hours: "Hours not listed", url: IP + '32978' },
-      { id: 'p2', city: 'ks', name: "Kaohsiung Gushan Sports Center", address: "No. 1, Taoziyuan Rd., Gushan Dist., Kaohsiung City", sports: ['bad', 'pic'], hours: "Daily 06:00–22:00", url: IP + '33436' },
-      { id: 'q1', city: 'pt', name: "Chaozhou Township Gymnasium", address: "No. 301, Sancheng Rd., Chaozhou Township, Pingtung County", sports: ['bad', 'bas', 'vol'], hours: "Weekdays 18:00–22:00, weekends 08:00–17:30 (badminton)", url: IP + '16605' },
-      { id: 'r1', city: 'hl', name: "Hualien County Gymnasium", address: "No. 23, Dagu Hu Wan Ave., Hualien City", sports: ['bas', 'vol', 'bad'], hours: "Weekdays 08:00–17:30, rental application required", url: IP + '5760' },
-      { id: 's1', city: 'ph', name: "Penghu Multi-purpose Gymnasium", address: "No. 238-1, Zhonghua Rd., Magong City, Penghu County", sports: ['bad', 'bas', 'vol'], hours: "Daily 08:30–21:00", url: 'https://iplay.sports.gov.tw/GymInfo/Index/26256' },
-      { id: 't1', city: 'km', name: "Jincheng Comprehensive Gymnasium", address: "No. 261, Minzu Rd., Jincheng Township, Kinmen County", sports: ['bad', 'bas', 'tab', 'ten'], hours: "08:00–21:30 (tennis 06:30–22:00)", url: IP + '7396' },
-      { id: 'u1', city: 'lj', name: "Lienchiang Residents Leisure Gymnasium & Social Welfare Center", address: "No. 353-5, Jieshou Vil., Nangan Township, Lienchiang County", sports: ['bad', 'bas', 'tab', 'ten'], hours: "Table tennis 08:00–22:00, others not listed", url: 'https://iplay.sports.gov.tw/GymInfo/Index/33073' },
-      { id: 'u2', city: 'lj', name: "Lienchiang County Nangan Gymnasium", address: "No. 374-2, Jieshou Vil., Nangan Township, Lienchiang County", sports: ['bad', 'bas'], hours: "Basketball 18:00–22:00, badminton 19:30–22:00", url: 'https://iplay.sports.gov.tw/GymInfo/Index/10159' }
+      { id: 'a1', city: 'tp', name: '臺北市文山運動中心', address: '臺北市文山區興隆路三段222號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '9686' },
+      { id: 'a2', city: 'tp', name: '臺北市內湖運動中心', address: '臺北市內湖區洲子街12號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '14619' },
+      { id: 'b1', city: 'ntp', name: '淡水國民運動中心', address: '新北市淡水區中山北路二段381巷2號', sports: ['bad', 'tab'], hours: '每日 06:00–22:00', url: IP + '16742' },
+      { id: 'b2', city: 'ntp', name: '蘆洲國民運動中心', address: '新北市蘆洲區長樂路235-1號', sports: ['bad', 'tab'], hours: '多數設施每日 06:00–22:00', url: IP + '16700' },
+      { id: 'c1', city: 'kl', name: '基隆市國民運動中心', address: '基隆市仁愛區獅球路8-1號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '25796' },
+      { id: 'c2', city: 'kl', name: '基隆市市民體育活動中心', address: '基隆市信義區正信路205號', sports: ['ten'], hours: '每日 06:00–20:00', url: IP + '26448' },
+      { id: 'd1', city: 'ty', name: '中壢國民運動中心', address: '桃園市中壢區三光路350號', sports: ['bad', 'bas', 'tab', 'pic'], hours: '多數設施 06:00–22:00', url: IP + '24207' },
+      { id: 'd2', city: 'ty', name: '平鎮國民運動中心', address: '桃園市平鎮區中庸路18號', sports: ['bad', 'bas', 'tab', 'pic'], hours: '每日 06:00–22:00', url: IP + '25661' },
+      { id: 'e1', city: 'hc', name: '新竹市立竹光國民運動中心', address: '新竹市北區竹光路325號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '25422' },
+      { id: 'e2', city: 'hc', name: '新竹市立新科國民運動中心', address: '新竹市東區光復路一段89巷90號', sports: ['bad', 'bas', 'tab', 'vol'], hours: '多數設施 06:00–22:00', url: IP + '20298' },
+      { id: 'f1', city: 'hcc', name: '新竹縣竹北國民運動中心', address: '新竹縣竹北市莊敬南路18號', sports: ['bad', 'tab', 'bas', 'ten'], hours: '06:00–22:00', url: IP + '25797' },
+      { id: 'f2', city: 'hcc', name: '新竹縣竹東全民運動館', address: '新竹縣竹東鎮至善路51號', sports: ['bas', 'bad', 'pic'], hours: '每日 06:00–22:00', url: IP + '33227' },
+      { id: 'g1', city: 'yl2', name: '宜蘭國民運動中心', address: '宜蘭縣宜蘭市公園路66號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '25675' },
+      { id: 'g2', city: 'yl2', name: '宜蘭運動公園體育館', address: '宜蘭縣宜蘭市中山路一段755號', sports: ['bas'], hours: '特定時間開放，需借用', url: 'https://iplay.sports.gov.tw/GymInfo/Index/30282' },
+      { id: 'h1', city: 'ml', name: '苗栗縣竹南鎮立全民運動館', address: '苗栗縣竹南鎮公北二路150號', sports: ['bad', 'bas', 'tab'], hours: '羽球 08:30–12:00、14:00–19:40，週一休館', url: 'https://iplay.sports.gov.tw/GymInfo/Index/33352' },
+      { id: 'h2', city: 'ml', name: '苗栗巨蛋體育館', address: '苗栗縣苗栗市福麗里國華路1121號', sports: ['bas'], hours: '籃球 08:00–17:00', url: IP + '7407' },
+      { id: 'i1', city: 'tc', name: '臺中市朝馬國民運動中心', address: '臺中市西屯區朝貴路199號', sports: ['tab'], hours: '多數設施 06:00–22:00', url: IP + '22419' },
+      { id: 'i2', city: 'tc', name: '臺中市南屯國民運動中心', address: '臺中市南屯區黎明路一段998號', sports: ['bad', 'tab'], hours: '每日 06:00–22:00，部分設施特定時間', url: IP + '25764' },
+      { id: 'j1', city: 'ch', name: '彰北國民運動中心', address: '彰化縣彰化市建國東路2號', sports: ['bad', 'bas'], hours: '依設施而異', url: IP + '20466' },
+      { id: 'j2', city: 'ch', name: '彰南國民運動中心', address: '彰化縣員林市員林大道二段235號', sports: ['bad', 'bas', 'tab'], hours: '每日 06:00–22:00', url: IP + '27648' },
+      { id: 'k1', city: 'nt', name: '南投縣草屯鎮立體育館', address: '南投縣草屯鎮中正路571-2號', sports: ['bad', 'tab'], hours: '平日 13:30–21:30、假日 08:00–17:30，週一休館', url: IP + '11853' },
+      { id: 'k2', city: 'nt', name: '南投縣立體育場', address: '南投縣南投市南崗一路300號', sports: ['tab'], hours: '桌球每日 13:00–18:00', url: 'https://iplay.sports.gov.tw/gyminfo/IndexPrint/9797' },
+      { id: 'l1', city: 'yl', name: '雲林縣立體育館', address: '雲林縣斗六市大學路3段600號', sports: ['bad'], hours: '每日 08:00–21:00', url: 'https://iplay.sports.gov.tw/GymInfo/Index/5387' },
+      { id: 'm1', city: 'cyc', name: '嘉義市國民運動中心', address: '嘉義市東區彌陀路327巷15號', sports: ['bad', 'bas', 'tab'], hours: '依設施而異（桌球 06:00–22:00）', url: IP + '30340' },
+      { id: 'm2', city: 'cyc', name: '嘉義市東區體育館', address: '嘉義市彌陀路381號', sports: ['bas'], hours: '每日開放，時段未列', url: IP + '10433' },
+      { id: 'n1', city: 'cy', name: '嘉義縣水上鄉全民運動館', address: '嘉義縣水上鄉柳林村80-2號', sports: ['bad', 'tab', 'pic', 'bas'], hours: '每日 06:00–22:00', url: 'https://iplay.sports.gov.tw/GymInfo/Index/33404' },
+      { id: 'n2', city: 'cy', name: '嘉義縣立體育館', address: '嘉義縣朴子市四維路一段460號', sports: ['bad', 'bas'], hours: '08:00–22:00，週一與國定假日休館', url: 'https://iplay.sports.gov.tw/GymInfo/Index/7700' },
+      { id: 'o1', city: 'tn', name: '永華國民運動中心', address: '臺南市中西區中華西路二段30號', sports: ['bad', 'tab'], hours: '每日 06:00–22:00', url: IP + '24231' },
+      { id: 'o2', city: 'tn', name: '臺南市立新營體育場', address: '臺南市新營區長榮路二段78號', sports: ['bad', 'bas', 'vol'], hours: '籃球、排球 08:00–21:00，羽球依樓層', url: 'https://iplay.sports.gov.tw/gyminfo/indexprint/20250' },
+      { id: 'p1', city: 'ks', name: '高雄市鹽埕運動中心', address: '高雄市鹽埕區新樂街46號', sports: ['bad'], hours: '時段未列', url: IP + '32978' },
+      { id: 'p2', city: 'ks', name: '高雄市鼓山運動中心', address: '高雄市鼓山區桃子園路1號', sports: ['bad', 'pic'], hours: '每日 06:00–22:00', url: IP + '33436' },
+      { id: 'q1', city: 'pt', name: '屏東縣潮州鎮體育館', address: '屏東縣潮州鎮三城路301號', sports: ['bad', 'bas', 'vol'], hours: '平日 18:00–22:00、假日 08:00–17:30（羽球）', url: IP + '16605' },
+      { id: 'r1', city: 'hl', name: '花蓮縣立體育館', address: '花蓮市達固湖灣大路23號', sports: ['bas', 'vol', 'bad'], hours: '平日 08:00–17:30，需申請租借', url: IP + '5760' },
+      { id: 's1', city: 'ph', name: '澎湖縣多功能綜合體育館', address: '澎湖縣馬公市中華路238-1號', sports: ['bad', 'bas', 'vol'], hours: '每日 08:30–21:00', url: 'https://iplay.sports.gov.tw/GymInfo/Index/26256' },
+      { id: 't1', city: 'km', name: '金城綜合體育館', address: '金門縣金城鎮民族路261號', sports: ['bad', 'bas', 'tab', 'ten'], hours: '08:00–21:30（網球 06:30–22:00）', url: IP + '7396' },
+      { id: 'u1', city: 'lj', name: '連江縣縣民樂活多功能體育館暨社福中心', address: '連江縣南竿鄉介壽村353-5號', sports: ['bad', 'bas', 'tab', 'ten'], hours: '桌球 08:00–22:00，其餘未列', url: 'https://iplay.sports.gov.tw/GymInfo/Index/33073' },
+      { id: 'u2', city: 'lj', name: '連江縣立南竿體育館', address: '連江縣南竿鄉介壽村374-2號', sports: ['bad', 'bas'], hours: '籃球 18:00–22:00，羽球 19:30–22:00', url: 'https://iplay.sports.gov.tw/GymInfo/Index/10159' }
     ];
-    const LV = { beg: 'Beginner', mid: 'Intermediate', adv: 'Advanced' };
-    const PAYS = [{ id: 'card', name: 'Credit card' }, { id: 'line', name: 'LINE Pay' }, { id: 'jko', name: 'JKOPay' }];
+    const LV = { beg: '初階', mid: '中階', adv: '進階' };
+    const PAYS = [{ id: 'card', name: '信用卡' }, { id: 'line', name: 'LINE Pay' }, { id: 'jko', name: '街口支付' }];
 
-    const sportName = (id) => (SPORTS.find((s) => s.id === id) || {}).name || 'Any sport';
+    const sportName = (id) => (SPORTS.find((s) => s.id === id) || {}).name || '不限球類';
     const sp = SPORTS.find((s) => s.id === sportId) || SPORTS[0];
 
     // ---- step 1
     const sportChips = SPORTS.map((s) => ({
       name: s.name, extra: sportId === s.id ? on : '', pick: () => this.setState({ sport: s.id })
-    })).concat([{ name: 'Any sport', extra: sportId === 'any' ? on : '', pick: () => this.setState({ sport: 'any' }) }]);
+    })).concat([{ name: '不限球類', extra: sportId === 'any' ? on : '', pick: () => this.setState({ sport: 'any' }) }]);
     const cityGroups = CITY_GROUPS.map((g) => ({
       label: g.label,
       chips: g.cities.map((c) => ({ name: c[1], extra: cityId === c[0] ? on : '', pick: () => this.setState({ city: c[0] }) }))
@@ -581,7 +579,7 @@ class Component extends DCLogic {
     const found = VENUES.filter((v) => v.city === cityId && (sportId === 'any' || v.sports.indexOf(sportId) >= 0));
     const venueList = found.map((v) => ({
       name: v.name, address: v.address, hours: v.hours, url: v.url,
-      sportText: v.sports.map(sportName).join(', '),
+      sportText: v.sports.map(sportName).join('、'),
       pick: () => {
         const ok = sportId !== 'any' && v.sports.indexOf(sportId) >= 0;
         go({ step: 'slots', venue: v.id, sport: ok ? sportId : v.sports[0], mode: 'full', picked: [22], join: '', host: 'none' });
@@ -595,7 +593,7 @@ class Component extends DCLogic {
     }));
     const allowed = (h) => (night ? (h >= 22 || h < 6) : true);
     const isPeak = (h) => h >= 12 && h <= 21;
-    const tagOf = (h) => (isPeak(h) ? 'Peak' : ((h >= 22 || h < 6) ? 'Late night' : 'Off-peak'));
+    const tagOf = (h) => (isPeak(h) ? '尖峰' : ((h >= 22 || h < 6) ? '深夜' : '離峰'));
     const priceOf = (h) => (isPeak(h) ? sp.peak : sp.off);
     const pickedAll = Array.isArray(st.picked) ? st.picked : [22];
     const picked = pickedAll.filter(allowed).sort((a, b) => a - b);
@@ -604,10 +602,10 @@ class Component extends DCLogic {
       this.setState({ picked: has ? pickedAll.filter((x) => x !== h) : pickedAll.concat([h]) });
     };
     const GROUPS = [
-      { label: 'Morning', hs: [6, 7, 8, 9, 10, 11] },
-      { label: 'Afternoon', hs: [12, 13, 14, 15, 16, 17] },
-      { label: 'Evening', hs: [18, 19, 20, 21, 22, 23] },
-      { label: 'Late night', hs: [0, 1, 2, 3, 4, 5] }
+      { label: '上午', hs: [6, 7, 8, 9, 10, 11] },
+      { label: '下午', hs: [12, 13, 14, 15, 16, 17] },
+      { label: '晚上', hs: [18, 19, 20, 21, 22, 23] },
+      { label: '深夜', hs: [0, 1, 2, 3, 4, 5] }
     ];
     const slotGroups = GROUPS.map((g) => ({
       label: g.label,
@@ -615,7 +613,7 @@ class Component extends DCLogic {
         const isOn = picked.indexOf(h) >= 0;
         return {
           label: rangeOf(h, h), tag: tagOf(h), price: 'NT$' + priceOf(h),
-          mark: isOn ? '✓ Selected' : '', pressed: isOn ? 'true' : 'false',
+          mark: isOn ? '✓ 已選' : '', pressed: isOn ? 'true' : 'false',
           extra: isOn ? on : '', pick: () => toggleHour(h)
         };
       })
@@ -626,7 +624,7 @@ class Component extends DCLogic {
       const last = ranges[ranges.length - 1];
       if (last && last.end === h - 1) { last.end = h; } else { ranges.push({ start: h, end: h }); }
     });
-    const rangeText = ranges.map((r) => rangeOf(r.start, r.end)).join(', ');
+    const rangeText = ranges.map((r) => rangeOf(r.start, r.end)).join('、');
     const total = picked.reduce((a, h) => a + priceOf(h), 0);
 
     const per = Math.round(sp.off / sp.n) + 10;
@@ -641,9 +639,9 @@ class Component extends DCLogic {
       const isPicked = joinId === g.id;
       return {
         time: rangeOf(g.h, g.h), court: sp.unit, levelLabel: LV[g.lv],
-        seats: g.have + ' / ' + sp.n + ' players', price: 'NT$' + per, recommended: rec,
+        seats: '已 ' + g.have + ' / ' + sp.n + ' 人', price: 'NT$' + per, recommended: rec,
         cardX: rec ? 'border-color:#1F5FD6;background:#F3F8FE;' : '',
-        btnLabel: isPicked ? 'Selected, tap to cancel' : 'Join match',
+        btnLabel: isPicked ? '已選擇，點擊取消' : '加入球局',
         btnX: isPicked ? 'background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;' : 'background:#1F5FD6;color:#fff;border:2px solid #1F5FD6;',
         pick: () => this.setState({ join: isPicked ? '' : g.id })
       };
@@ -652,42 +650,42 @@ class Component extends DCLogic {
 
     let sumTime, sumAc, sumPrice, priceLabel, canCheckout;
     if (mode === 'match') {
-      sumTime = jg ? rangeOf(jg.h, jg.h) : 'None selected';
+      sumTime = jg ? rangeOf(jg.h, jg.h) : '尚未選擇';
       sumAc = jg ? pad((jg.h + 23) % 24) + ':50' : '—';
-      sumPrice = jg ? 'NT$' + per + ' / person' : '—';
-      priceLabel = 'Cost per person';
+      sumPrice = jg ? 'NT$' + per + ' / 人' : '—';
+      priceLabel = '每人費用';
       canCheckout = !!jg;
     } else {
-      sumTime = picked.length ? rangeText + ' (' + picked.length + (picked.length === 1 ? ' hour)' : ' hours)') : 'None selected';
-      sumAc = picked.length ? pad((picked[0] + 23) % 24) + ':50' + (ranges.length > 1 ? ' (10 min before each block)' : '') : '—';
+      sumTime = picked.length ? rangeText + '（共 ' + picked.length + ' 小時）' : '尚未選擇';
+      sumAc = picked.length ? pad((picked[0] + 23) % 24) + ':50' + (ranges.length > 1 ? '（各段開始前 10 分鐘）' : '') : '—';
       sumPrice = picked.length ? 'NT$' + total : '—';
-      priceLabel = 'Court fee';
+      priceLabel = '場地費';
       canCheckout = picked.length > 0;
     }
     // ---- fees (demo rules from the business plan)
-    const MEM = { none: { n: 'Non-member', o: 0, d: 1 }, basic: { n: 'Basic', o: 5, d: 1 }, mid: { n: 'Standard', o: 10, d: 0.9 }, high: { n: 'Premium', o: 20, d: 0.8 } };
+    const MEM = { none: { n: '非會員', o: 0, d: 1 }, basic: { n: '一般會員', o: 5, d: 1 }, mid: { n: '中階會員', o: 10, d: 0.9 }, high: { n: '高階會員', o: 20, d: 0.8 } };
     const mem = MEM[member] || MEM.none;
     const hoursN = mode === 'match' ? (jg ? 1 : 0) : picked.length;
     const freeH = Math.min(hoursN, (firstUse ? 1 : 0) + (ig ? 1 : 0) + mem.o);
     const feeH = hoursN - freeH;
     const fee = feeH * 10;
-    const feeText = hoursN === 0 ? '—' : (fee === 0 ? 'Free' : 'NT$' + fee);
-    const feeLabel = 'Smart venue service fee' + (hoursN ? ' (' + feeH + ' of ' + hoursN + ' h charged)' : '');
+    const feeText = hoursN === 0 ? '—' : (fee === 0 ? '免費' : 'NT$' + fee);
+    const feeLabel = '智慧場館服務費' + (hoursN ? '（計費 ' + feeH + ' / ' + hoursN + ' 小時）' : '');
     const nightSum = picked.filter((h) => h >= 22 || h < 6).reduce((a, h) => a + priceOf(h), 0);
     const disc = mode === 'full' ? Math.round(nightSum * (1 - mem.d)) : 0;
     let rows = [];
     let grand = 0;
     if (mode === 'match' && jg) {
       grand = Math.round(sp.off / sp.n) + fee;
-      rows = [{ label: 'Court share', value: 'NT$' + Math.round(sp.off / sp.n) }, { label: feeLabel, value: feeText }, { label: 'AI matching fee', value: 'Free' }];
+      rows = [{ label: '場租分攤', value: 'NT$' + Math.round(sp.off / sp.n) }, { label: feeLabel, value: feeText }, { label: 'AI 媒合費', value: '免費' }];
     } else if (mode === 'full' && picked.length) {
       grand = total - disc + fee;
-      rows = [{ label: 'Court fee', value: 'NT$' + total }];
-      if (disc > 0) rows.push({ label: 'Late-night discount (' + mem.n + ')', value: '−NT$' + disc });
+      rows = [{ label: '場地費', value: 'NT$' + total }];
+      if (disc > 0) rows.push({ label: '深夜折扣（' + mem.n + '）', value: '−NT$' + disc });
       rows.push({ label: feeLabel, value: feeText });
     }
     if (rows.length) {
-      rows.push({ label: 'Total', value: 'NT$' + grand, strong: true });
+      rows.push({ label: '合計', value: 'NT$' + grand, strong: true });
       sumPrice = 'NT$' + grand;
     } else {
       rows = [{ label: priceLabel, value: '—' }];
@@ -696,19 +694,19 @@ class Component extends DCLogic {
     const sumRows = rows.map((r) => ({ label: r.label, value: r.value, x: r.strong ? 'font-size:17px;' : '', vx: r.strong ? 'font-weight:700;color:#5CCBE6;' : 'color:#fff;' }));
     const memberChips = Object.keys(MEM).map((k) => ({ name: MEM[k].n, extra: member === k ? on : '', pick: () => this.setState({ member: k }) }));
     const hostOpts = [
-      { id: 'none', name: 'Just us', desc: 'Only you and your friends use the court. Nobody else can join.' },
-      { id: 'open', name: 'Open to join (AI matching)', desc: 'The match is marked as joinable. Solo players are matched by AI according to their level and pay to join your match, sharing the court fee.' },
-      { id: 'invite', name: 'Private group (invite code)', desc: 'After payment, a team invite code and link are generated. Invited players tap it, sign in and bind their real name, then get a personal QR code to enter.' }
+      { id: 'none', name: '自己打', desc: '整場只有你和朋友使用，不開放其他人加入。' },
+      { id: 'open', name: '開放加入（AI 智慧媒合）', desc: '系統會把球局標記為可加入。單人球友依自己的程度由 AI 配對，付費加入你的球局，分攤場地費。' },
+      { id: 'invite', name: '私下揪團（邀請碼）', desc: '付款後產生組隊邀請碼與連結。受邀球友點擊後登入並完成實名綁定，取得個人專屬 QR Code 進場。' }
     ];
     const hostChips = hostOpts.map((o) => ({ name: o.name, extra: host === o.id ? on : '', pick: () => this.setState({ host: o.id }) }));
     const hostDesc = (hostOpts.find((o) => o.id === host) || hostOpts[0]).desc;
     const seed = (venue.id + dateStr + picked.join('-')).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1679616, 7);
     const inviteCode = 'SC24-' + seed.toString(36).toUpperCase().padStart(4, '0');
-    const toCheckoutLabel = canCheckout ? 'Go to checkout' : (mode === 'match' ? 'Select a match first' : 'Select at least one slot');
+    const toCheckoutLabel = canCheckout ? '前往結帳' : (mode === 'match' ? '請先選一場球局' : '請至少選一個時段');
 
     const tabOn = 'background:#1F5FD6;color:#fff;';
     const tabOff = 'background:transparent;color:#0B1F33;';
-    const stepNames = [['search', 'Search'], ['venues', 'Venue'], ['slots', 'Time slots'], ['checkout', 'Checkout']];
+    const stepNames = [['search', '搜尋'], ['venues', '選場館'], ['slots', '選時段'], ['checkout', '結帳']];
     const curIdx = stepNames.findIndex((x) => x[0] === step);
     const steps = stepNames.map((x, i) => ({
       n: i + 1, label: x[1],
@@ -729,7 +727,7 @@ class Component extends DCLogic {
       sportChips: sportChips,
       cityGroups: cityGroups,
       calCells: calCells,
-      monthTitle: MONF[viewMonth.getMonth()] + ' ' + viewMonth.getFullYear(),
+      monthTitle: viewMonth.getFullYear() + ' 年 ' + (viewMonth.getMonth() + 1) + ' 月',
       prevX: calOff <= 0 ? 'opacity:.35;cursor:not-allowed;' : '',
       nextX: calOff >= 2 ? 'opacity:.35;cursor:not-allowed;' : '',
       prevMonth: () => this.setState({ calOff: Math.max(0, calOff - 1) }),
@@ -740,7 +738,7 @@ class Component extends DCLogic {
       setAllDay: () => this.setState({ night: false }),
       setNight: () => this.setState({ night: true }),
       doSearch: () => go({ step: 'venues' }),
-      venuesTitle: (CITY_NAME[cityId] || '') + ' · ' + sportName(sportId) + ' · ' + found.length + (found.length === 1 ? ' venue' : ' venues'),
+      venuesTitle: (CITY_NAME[cityId] || '') + '　' + sportName(sportId) + '　場館（' + found.length + ' 間）',
       hasVenues: found.length > 0,
       noVenues: found.length === 0,
       venueList: venueList,
@@ -765,7 +763,7 @@ class Component extends DCLogic {
       lvBeg: () => this.setState({ level: 'beg' }),
       lvMid: () => this.setState({ level: 'mid' }),
       lvAdv: () => this.setState({ level: 'adv' }),
-      courtLabel: sp.name + ' · ' + sp.unit,
+      courtLabel: sp.name + '　' + sp.unit,
       sumTime: sumTime,
       sumAc: sumAc,
       sumPrice: sumPrice,
