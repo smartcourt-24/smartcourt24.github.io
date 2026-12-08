@@ -674,7 +674,7 @@ class Component extends DCLogic {
       canCheckout = picked.length > 0;
     }
     // ---- fees (demo rules from the business plan)
-    const MEM = { none: { n: '非會員', o: 0, d: 1 }, basic: { n: '一般會員', o: 5, d: 1 }, mid: { n: '中階會員', o: 10, d: 0.9 }, high: { n: '高階會員', o: 20, d: 0.8 } };
+    const MEM = { none: { n: '非會員', o: 0, d: 1 }, basic: { n: '一般會員', o: 5, d: 1 }, premium: { n: '高階會員', o: 10, d: 0.85 } };
     const mem = MEM[member] || MEM.none;
     const hoursN = mode === 'match' ? jgs.length : picked.length;
     const freeH = Math.min(hoursN, (firstUse ? 1 : 0) + (ig ? 1 : 0) + mem.o);
@@ -682,7 +682,7 @@ class Component extends DCLogic {
     const fee = feeH * 10;
     const grossFee = hoursN * 10;
     const credit = freeH * 10;
-    const nightSum = picked.filter((h) => h >= 22 || h < 6).reduce((a, h) => a + priceOf(h), 0);
+    const nightSum = picked.filter((h) => !isPeak(h)).slice(0, 5).reduce((a, h) => a + priceOf(h), 0);
     const disc = mode === 'full' ? Math.round(nightSum * (1 - mem.d)) : 0;
     let rows = [];
     let grand = 0;
@@ -697,7 +697,7 @@ class Component extends DCLogic {
     } else if (mode === 'full' && picked.length) {
       grand = total - disc + fee;
       rows = [{ label: '場地費', value: 'NT$' + total }];
-      if (disc > 0) rows.push({ label: '深夜折扣（' + mem.n + '）', value: '−NT$' + disc });
+      if (disc > 0) rows.push({ label: '離峰折扣（' + mem.n + '，每月最多 5 小時）', value: '−NT$' + disc });
       rows = rows.concat(feeRows());
     }
     if (rows.length) {
