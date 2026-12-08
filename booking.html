@@ -191,7 +191,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
           <button onClick="{{toggleFirst}}" aria-pressed="{{firstPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{firstX}}">First use: first hour service fee free</button>
           <button onClick="{{toggleIg}}" aria-pressed="{{igPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{igX}}">Instagram check-in: one more free hour (once only)</button>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">The smart venue service fee is NT$10 per hour regardless of headcount. Basic members get 5 hours of fee credit per month. There is no separate AI matching fee.</p>
+        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">The smart venue service fee is NT$10 per hour regardless of headcount. Basic members get 5 hours of fee credit per month. AI matching is free of charge and does not appear as a line item.</p>
       </div>
 
       <sc-if value="{{isFull}}" hint-placeholder-val="{{ true }}">
@@ -237,6 +237,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:18px;font-weight:700">Open matches you can join (demo)</h3>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">Select as many matches as you like. Each match is one hour. The service fee is NT$10 per hour regardless of headcount, and your free-hour credits are applied in the summary.</p>
             <sc-for list="{{gameList}}" as="g" hint-placeholder-count="4">
               <div style="border:1px solid #CBD9E6;background:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;{{g.cardX}}">
                 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px">
@@ -248,7 +249,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#4A5F75">
                   <span style="font-size:18px;font-weight:600;color:#0B1F33">{{g.price}}</span>
-                  <span>Court share + NT$10 service fee (before offers)</span>
+                  <span>Court share per person (service fee is added in the summary)</span>
                 </div>
                 <button onClick="{{g.pick}}" style="border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{g.btnX}}">{{g.btnLabel}}</button>
               </div>
@@ -465,7 +466,7 @@ class Component extends DCLogic {
     const venueId = st.venue || '';
     const mode = st.mode || 'full';
     const level = st.level || 'mid';
-    const joinId = st.join || '';
+    const joinIds = Array.isArray(st.joins) ? st.joins : [];
     const payId = st.pay || 'card';
     const agree = !!st.agree;
     const calOff = st.calOff || 0;
@@ -593,14 +594,14 @@ class Component extends DCLogic {
       sportText: v.sports.map(sportName).join(', '),
       pick: () => {
         const ok = sportId !== 'any' && v.sports.indexOf(sportId) >= 0;
-        go({ step: 'slots', venue: v.id, sport: ok ? sportId : v.sports[0], mode: 'full', picked: [22], join: '', host: 'none' });
+        go({ step: 'slots', venue: v.id, sport: ok ? sportId : v.sports[0], mode: 'full', picked: [22], joins: [], host: 'none' });
       }
     }));
 
     // ---- step 3
     const venue = VENUES.find((v) => v.id === venueId) || VENUES[0];
     const venueSportChips = venue.sports.map((id) => ({
-      name: sportName(id), extra: sportId === id ? on : '', pick: () => this.setState({ sport: id, join: '' })
+      name: sportName(id), extra: sportId === id ? on : '', pick: () => this.setState({ sport: id, joins: [] })
     }));
     const allowed = (h) => (night ? (h >= 22 || h < 6) : true);
     const isPeak = (h) => h >= 12 && h <= 21;
@@ -638,7 +639,7 @@ class Component extends DCLogic {
     const rangeText = ranges.map((r) => rangeOf(r.start, r.end)).join(', ');
     const total = picked.reduce((a, h) => a + priceOf(h), 0);
 
-    const per = Math.round(sp.off / sp.n) + 10;
+    const per = Math.round(sp.off / sp.n);
     const gamesRaw = [
       { id: 'g1', h: 22, lv: 'beg', have: Math.max(1, Math.floor(sp.n / 2)) },
       { id: 'g2', h: 23, lv: 'mid', have: sp.n - 1 },
@@ -647,25 +648,26 @@ class Component extends DCLogic {
     ];
     const gameList = gamesRaw.map((g) => {
       const rec = g.lv === level;
-      const isPicked = joinId === g.id;
+      const isPicked = joinIds.indexOf(g.id) >= 0;
       return {
         time: rangeOf(g.h, g.h), court: sp.unit, levelLabel: LV[g.lv],
         seats: g.have + ' / ' + sp.n + ' players', price: 'NT$' + per, recommended: rec,
         cardX: rec ? 'border-color:#1F5FD6;background:#F3F8FE;' : '',
         btnLabel: isPicked ? 'Selected, tap to cancel' : 'Join match',
         btnX: isPicked ? 'background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;' : 'background:#1F5FD6;color:#fff;border:2px solid #1F5FD6;',
-        pick: () => this.setState({ join: isPicked ? '' : g.id })
+        pick: () => this.setState({ joins: isPicked ? joinIds.filter((x) => x !== g.id) : joinIds.concat([g.id]) })
       };
     });
-    const jg = gamesRaw.find((g) => g.id === joinId);
+    const jgs = gamesRaw.filter((g) => joinIds.indexOf(g.id) >= 0);
+    const shareEach = Math.round(sp.off / sp.n);
 
     let sumTime, sumAc, sumPrice, priceLabel, canCheckout;
     if (mode === 'match') {
-      sumTime = jg ? rangeOf(jg.h, jg.h) : 'None selected';
-      sumAc = jg ? pad((jg.h + 23) % 24) + ':50' : '—';
-      sumPrice = jg ? 'NT$' + per + ' / person' : '—';
-      priceLabel = 'Cost per person';
-      canCheckout = !!jg;
+      sumTime = jgs.length ? jgs.map((g) => rangeOf(g.h, g.h)).join(', ') + ' (' + jgs.length + (jgs.length === 1 ? ' hour)' : ' hours)') : 'None selected';
+      sumAc = jgs.length ? pad((jgs[0].h + 23) % 24) + ':50' + (jgs.filter((g, i) => i > 0 && (g.h < 6 ? g.h + 24 : g.h) !== (jgs[i - 1].h < 6 ? jgs[i - 1].h + 24 : jgs[i - 1].h) + 1).length > 0 ? ' (+10 min before each separate block)' : '') : '—';
+      sumPrice = '—';
+      priceLabel = 'Cost';
+      canCheckout = jgs.length > 0;
     } else {
       sumTime = picked.length ? rangeText + ' (' + picked.length + (picked.length === 1 ? ' hour)' : ' hours)') : 'None selected';
       sumAc = picked.length ? pad((picked[0] + 23) % 24) + ':50' + (ranges.length > 1 ? ' (10 min before each block)' : '') : '—';
@@ -676,24 +678,29 @@ class Component extends DCLogic {
     // ---- fees (demo rules from the business plan)
     const MEM = { none: { n: 'Non-member', o: 0, d: 1 }, basic: { n: 'Basic', o: 5, d: 1 }, mid: { n: 'Standard', o: 10, d: 0.9 }, high: { n: 'Premium', o: 20, d: 0.8 } };
     const mem = MEM[member] || MEM.none;
-    const hoursN = mode === 'match' ? (jg ? 1 : 0) : picked.length;
+    const hoursN = mode === 'match' ? jgs.length : picked.length;
     const freeH = Math.min(hoursN, (firstUse ? 1 : 0) + (ig ? 1 : 0) + mem.o);
     const feeH = hoursN - freeH;
     const fee = feeH * 10;
-    const feeText = hoursN === 0 ? '—' : (fee === 0 ? 'Free' : 'NT$' + fee);
-    const feeLabel = 'Smart venue service fee' + (hoursN ? ' (' + feeH + ' of ' + hoursN + ' h charged)' : '');
+    const grossFee = hoursN * 10;
+    const credit = freeH * 10;
     const nightSum = picked.filter((h) => h >= 22 || h < 6).reduce((a, h) => a + priceOf(h), 0);
     const disc = mode === 'full' ? Math.round(nightSum * (1 - mem.d)) : 0;
     let rows = [];
     let grand = 0;
-    if (mode === 'match' && jg) {
-      grand = Math.round(sp.off / sp.n) + fee;
-      rows = [{ label: 'Court share', value: 'NT$' + Math.round(sp.off / sp.n) }, { label: feeLabel, value: feeText }, { label: 'AI matching fee', value: 'Free' }];
+    const feeRows = () => {
+      const r = [{ label: 'Smart venue service fee (' + hoursN + ' h × NT$10)', value: 'NT$' + grossFee }];
+      if (credit > 0) r.push({ label: 'Free-hour credits (' + freeH + ' h)', value: '−NT$' + credit });
+      return r;
+    };
+    if (mode === 'match' && jgs.length) {
+      grand = shareEach * jgs.length + fee;
+      rows = [{ label: 'Court share (' + jgs.length + ' × NT$' + shareEach + ')', value: 'NT$' + (shareEach * jgs.length) }].concat(feeRows());
     } else if (mode === 'full' && picked.length) {
       grand = total - disc + fee;
       rows = [{ label: 'Court fee', value: 'NT$' + total }];
       if (disc > 0) rows.push({ label: 'Late-night discount (' + mem.n + ')', value: '−NT$' + disc });
-      rows.push({ label: feeLabel, value: feeText });
+      rows = rows.concat(feeRows());
     }
     if (rows.length) {
       rows.push({ label: 'Total', value: 'NT$' + grand, strong: true });
@@ -713,7 +720,7 @@ class Component extends DCLogic {
     const hostDesc = (hostOpts.find((o) => o.id === host) || hostOpts[0]).desc;
     const seed = (venue.id + dateStr + picked.join('-')).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1679616, 7);
     const inviteCode = 'SC24-' + seed.toString(36).toUpperCase().padStart(4, '0');
-    const toCheckoutLabel = canCheckout ? 'Go to checkout' : (mode === 'match' ? 'Select a match first' : 'Select at least one slot');
+    const toCheckoutLabel = canCheckout ? 'Go to checkout' : (mode === 'match' ? 'Select at least one match' : 'Select at least one slot');
 
     const tabOn = 'background:#1F5FD6;color:#fff;';
     const tabOff = 'background:transparent;color:#0B1F33;';
@@ -801,7 +808,7 @@ class Component extends DCLogic {
       toggleAgree: () => this.setState({ agree: !agree }),
       payBtnX: agree ? 'background:#1F5FD6;color:#fff;' : 'background:#B8C8D8;color:#fff;cursor:not-allowed;',
       doPay: () => { if (agree) go({ step: 'done' }); },
-      restart: () => go({ step: 'search', picked: [22], join: '', agree: false, host: 'none' })
+      restart: () => go({ step: 'search', picked: [22], joins: [], agree: false, host: 'none' })
     };
   }
 }
