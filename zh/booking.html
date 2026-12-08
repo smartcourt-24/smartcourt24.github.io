@@ -191,7 +191,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
           <button onClick="{{toggleFirst}}" aria-pressed="{{firstPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{firstX}}">首次使用：前 1 小時服務費免費</button>
           <button onClick="{{toggleIg}}" aria-pressed="{{igPressed}}" style="border:2px solid #CBD9E6;background:#fff;color:#0B1F33;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{igX}}">Instagram 打卡：再免費 1 小時（限一次）</button>
         </div>
-        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">智慧場館服務費每小時 NT$10，與人數無關。一般會員每月可折抵 5 小時服務費。AI 媒合費不另收。</p>
+        <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">智慧場館服務費每小時 NT$10，與人數無關。一般會員每月可折抵 5 小時服務費。AI 媒合功能免費，帳單中不會有這個項目。</p>
       </div>
 
       <sc-if value="{{isFull}}" hint-placeholder-val="{{ true }}">
@@ -237,6 +237,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:18px;font-weight:700">開放加入的球局（示範）</h3>
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#4A5F75">可以複選多場，每場為 1 小時。智慧場館服務費每小時 NT$10，與人數無關，免費時數折抵會在右側摘要計算。</p>
             <sc-for list="{{gameList}}" as="g" hint-placeholder-count="4">
               <div style="border:1px solid #CBD9E6;background:#fff;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;{{g.cardX}}">
                 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px">
@@ -248,7 +249,7 @@ nav.nv a.nv-lang{grid-column:span 1;display:flex;align-items:center;justify-cont
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#4A5F75">
                   <span style="font-size:18px;font-weight:600;color:#0B1F33">{{g.price}}</span>
-                  <span>場租分攤 ＋ 服務費 NT$10（未計優惠）</span>
+                  <span>每人場租分攤（服務費於右側摘要計算）</span>
                 </div>
                 <button onClick="{{g.pick}}" style="border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px;{{g.btnX}}">{{g.btnLabel}}</button>
               </div>
@@ -465,7 +466,7 @@ class Component extends DCLogic {
     const venueId = st.venue || '';
     const mode = st.mode || 'full';
     const level = st.level || 'mid';
-    const joinId = st.join || '';
+    const joinIds = Array.isArray(st.joins) ? st.joins : [];
     const payId = st.pay || 'card';
     const agree = !!st.agree;
     const calOff = st.calOff || 0;
@@ -591,14 +592,14 @@ class Component extends DCLogic {
       sportText: v.sports.map(sportName).join('、'),
       pick: () => {
         const ok = sportId !== 'any' && v.sports.indexOf(sportId) >= 0;
-        go({ step: 'slots', venue: v.id, sport: ok ? sportId : v.sports[0], mode: 'full', picked: [22], join: '', host: 'none' });
+        go({ step: 'slots', venue: v.id, sport: ok ? sportId : v.sports[0], mode: 'full', picked: [22], joins: [], host: 'none' });
       }
     }));
 
     // ---- step 3
     const venue = VENUES.find((v) => v.id === venueId) || VENUES[0];
     const venueSportChips = venue.sports.map((id) => ({
-      name: sportName(id), extra: sportId === id ? on : '', pick: () => this.setState({ sport: id, join: '' })
+      name: sportName(id), extra: sportId === id ? on : '', pick: () => this.setState({ sport: id, joins: [] })
     }));
     const allowed = (h) => (night ? (h >= 22 || h < 6) : true);
     const isPeak = (h) => h >= 12 && h <= 21;
@@ -636,7 +637,7 @@ class Component extends DCLogic {
     const rangeText = ranges.map((r) => rangeOf(r.start, r.end)).join('、');
     const total = picked.reduce((a, h) => a + priceOf(h), 0);
 
-    const per = Math.round(sp.off / sp.n) + 10;
+    const per = Math.round(sp.off / sp.n);
     const gamesRaw = [
       { id: 'g1', h: 22, lv: 'beg', have: Math.max(1, Math.floor(sp.n / 2)) },
       { id: 'g2', h: 23, lv: 'mid', have: sp.n - 1 },
@@ -645,25 +646,26 @@ class Component extends DCLogic {
     ];
     const gameList = gamesRaw.map((g) => {
       const rec = g.lv === level;
-      const isPicked = joinId === g.id;
+      const isPicked = joinIds.indexOf(g.id) >= 0;
       return {
         time: rangeOf(g.h, g.h), court: sp.unit, levelLabel: LV[g.lv],
         seats: '已 ' + g.have + ' / ' + sp.n + ' 人', price: 'NT$' + per, recommended: rec,
         cardX: rec ? 'border-color:#1F5FD6;background:#F3F8FE;' : '',
         btnLabel: isPicked ? '已選擇，點擊取消' : '加入球局',
         btnX: isPicked ? 'background:#fff;color:#1F5FD6;border:2px solid #1F5FD6;' : 'background:#1F5FD6;color:#fff;border:2px solid #1F5FD6;',
-        pick: () => this.setState({ join: isPicked ? '' : g.id })
+        pick: () => this.setState({ joins: isPicked ? joinIds.filter((x) => x !== g.id) : joinIds.concat([g.id]) })
       };
     });
-    const jg = gamesRaw.find((g) => g.id === joinId);
+    const jgs = gamesRaw.filter((g) => joinIds.indexOf(g.id) >= 0);
+    const shareEach = Math.round(sp.off / sp.n);
 
     let sumTime, sumAc, sumPrice, priceLabel, canCheckout;
     if (mode === 'match') {
-      sumTime = jg ? rangeOf(jg.h, jg.h) : '尚未選擇';
-      sumAc = jg ? pad((jg.h + 23) % 24) + ':50' : '—';
-      sumPrice = jg ? 'NT$' + per + ' / 人' : '—';
-      priceLabel = '每人費用';
-      canCheckout = !!jg;
+      sumTime = jgs.length ? jgs.map((g) => rangeOf(g.h, g.h)).join('、') + '（共 ' + jgs.length + ' 小時）' : '尚未選擇';
+      sumAc = jgs.length ? pad((jgs[0].h + 23) % 24) + ':50' + (jgs.filter((g, i) => i > 0 && (g.h < 6 ? g.h + 24 : g.h) !== (jgs[i - 1].h < 6 ? jgs[i - 1].h + 24 : jgs[i - 1].h) + 1).length > 0 ? '（各段開始前 10 分鐘）' : '') : '—';
+      sumPrice = '—';
+      priceLabel = '費用';
+      canCheckout = jgs.length > 0;
     } else {
       sumTime = picked.length ? rangeText + '（共 ' + picked.length + ' 小時）' : '尚未選擇';
       sumAc = picked.length ? pad((picked[0] + 23) % 24) + ':50' + (ranges.length > 1 ? '（各段開始前 10 分鐘）' : '') : '—';
@@ -674,24 +676,29 @@ class Component extends DCLogic {
     // ---- fees (demo rules from the business plan)
     const MEM = { none: { n: '非會員', o: 0, d: 1 }, basic: { n: '一般會員', o: 5, d: 1 }, mid: { n: '中階會員', o: 10, d: 0.9 }, high: { n: '高階會員', o: 20, d: 0.8 } };
     const mem = MEM[member] || MEM.none;
-    const hoursN = mode === 'match' ? (jg ? 1 : 0) : picked.length;
+    const hoursN = mode === 'match' ? jgs.length : picked.length;
     const freeH = Math.min(hoursN, (firstUse ? 1 : 0) + (ig ? 1 : 0) + mem.o);
     const feeH = hoursN - freeH;
     const fee = feeH * 10;
-    const feeText = hoursN === 0 ? '—' : (fee === 0 ? '免費' : 'NT$' + fee);
-    const feeLabel = '智慧場館服務費' + (hoursN ? '（計費 ' + feeH + ' / ' + hoursN + ' 小時）' : '');
+    const grossFee = hoursN * 10;
+    const credit = freeH * 10;
     const nightSum = picked.filter((h) => h >= 22 || h < 6).reduce((a, h) => a + priceOf(h), 0);
     const disc = mode === 'full' ? Math.round(nightSum * (1 - mem.d)) : 0;
     let rows = [];
     let grand = 0;
-    if (mode === 'match' && jg) {
-      grand = Math.round(sp.off / sp.n) + fee;
-      rows = [{ label: '場租分攤', value: 'NT$' + Math.round(sp.off / sp.n) }, { label: feeLabel, value: feeText }, { label: 'AI 媒合費', value: '免費' }];
+    const feeRows = () => {
+      const r = [{ label: '智慧場館服務費（' + hoursN + ' 小時 × NT$10）', value: 'NT$' + grossFee }];
+      if (credit > 0) r.push({ label: '免費時數折抵（' + freeH + ' 小時）', value: '−NT$' + credit });
+      return r;
+    };
+    if (mode === 'match' && jgs.length) {
+      grand = shareEach * jgs.length + fee;
+      rows = [{ label: '場租分攤（' + jgs.length + ' × NT$' + shareEach + '）', value: 'NT$' + (shareEach * jgs.length) }].concat(feeRows());
     } else if (mode === 'full' && picked.length) {
       grand = total - disc + fee;
       rows = [{ label: '場地費', value: 'NT$' + total }];
       if (disc > 0) rows.push({ label: '深夜折扣（' + mem.n + '）', value: '−NT$' + disc });
-      rows.push({ label: feeLabel, value: feeText });
+      rows = rows.concat(feeRows());
     }
     if (rows.length) {
       rows.push({ label: '合計', value: 'NT$' + grand, strong: true });
@@ -711,7 +718,7 @@ class Component extends DCLogic {
     const hostDesc = (hostOpts.find((o) => o.id === host) || hostOpts[0]).desc;
     const seed = (venue.id + dateStr + picked.join('-')).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1679616, 7);
     const inviteCode = 'SC24-' + seed.toString(36).toUpperCase().padStart(4, '0');
-    const toCheckoutLabel = canCheckout ? '前往結帳' : (mode === 'match' ? '請先選一場球局' : '請至少選一個時段');
+    const toCheckoutLabel = canCheckout ? '前往結帳' : (mode === 'match' ? '請至少選一場球局' : '請至少選一個時段');
 
     const tabOn = 'background:#1F5FD6;color:#fff;';
     const tabOff = 'background:transparent;color:#0B1F33;';
@@ -799,7 +806,7 @@ class Component extends DCLogic {
       toggleAgree: () => this.setState({ agree: !agree }),
       payBtnX: agree ? 'background:#1F5FD6;color:#fff;' : 'background:#B8C8D8;color:#fff;cursor:not-allowed;',
       doPay: () => { if (agree) go({ step: 'done' }); },
-      restart: () => go({ step: 'search', picked: [22], join: '', agree: false, host: 'none' })
+      restart: () => go({ step: 'search', picked: [22], joins: [], agree: false, host: 'none' })
     };
   }
 }
